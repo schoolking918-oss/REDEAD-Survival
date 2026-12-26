@@ -26,8 +26,9 @@ function frame(now){
  const speed=4*dt;
  player.x+=(-Math.sin(yaw)*-input.y+Math.cos(yaw)*input.x)*speed;
  player.z+=(-Math.cos(yaw)*-input.y-Math.sin(yaw)*input.x)*speed;
- player.x=THREE.MathUtils.clamp(player.x,-12,12);
- player.z=THREE.MathUtils.clamp(player.z,-25,20);
+ player.x=THREE.MathUtils.clamp(player.x,-100,100);
+ player.z=THREE.MathUtils.clamp(player.z,-105,105);
  camera.position.copy(player);renderer.render(scene,camera);requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+requestAnimationFrame(()=>{const screen=document.querySelector('#loading');if(screen)screen.classList.add('loaded');});
