@@ -1,0 +1,17 @@
+name: Build character concepts
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: sudo apt-get update && sudo apt-get install -y blender
+      - name: Generate characters
+        run: blender -b -t 2 --python-exit-code 1 --python art-concepts/blender/generate_characters.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: REDEAD-character-concepts
+          path: character-models/*.glb
+          if-no-files-found: error
