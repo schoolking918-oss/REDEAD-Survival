@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "LocalAI Agent",
+    "slug": "localai-agent",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.localai.agent",
+      "versionCode": 1,
+      "permissions": [
+        "INTERNET"
+      ],
+      "usesCleartextTraffic": true
+    },
+    "plugins": []
+  }
+}
